@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: findit
+      POSTGRES_PASSWORD: "UexK57eDy3zcSf92SCKsYJbiH0MYFN0h"
+    volumes:
+      - findit_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: findit_test
+      POSTGRES_PASSWORD: "Wh7bDY0Nqbb2V4bsaH0MIz_A-LCUZW1U"
+    volumes:
+      - findit_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  findit_data:
+  findit_test_data:

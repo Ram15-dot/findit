@@ -1,0 +1,27 @@
+### A lost or found item report submitted on campus.
+class: LostFoundItem
+table: lost_found_item
+fields:
+  ### Short title describing the item.
+  title: String
+  ### Detailed description of the item.
+  description: String
+  ### Type of report ('lost' or 'found').
+  reportType: String
+  ### Campus location where the item was lost or found.
+  location: String
+  ### Contact details for the reporter.
+  contactInfo: String
+  ### Current status of the report ('open' or 'recovered').
+  status: String
+  ### UTC timestamp when the report was created.
+  createdAt: DateTime
+  ### UTC timestamp when the item was marked recovered, if applicable.
+  recoveredAt: DateTime?
+indexes:
+  lost_found_item_report_type_idx:
+    fields: reportType
+  lost_found_item_status_idx:
+    fields: status
+  lost_found_item_created_at_idx:
+    fields: createdAt
